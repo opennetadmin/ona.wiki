@@ -1,1 +1,3 @@
-Welcome to the ona wiki!
+OpenNetAdmin
+
+  * [Install](Install)
