@@ -8,10 +8,11 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
   * You will need a PHP interpreter.  ONA was written in the PHP language.  Currently PHP version 4 or newer is required. 
   * In addition to PHP, you will need at least one PHP database module that may or may not be part of your distributions main install.  You can check that they exist by issuing the command `php -m |grep mysql` You will see a list of the installed modules and something like "mysql" should be in the list.
   * While we are using the database abstraction system ADODB, the database creation scripts are all based off of MySQL .  So for the time being, MySQL is the only truly supported database.
-  * Although it is not a requirement, you can use an accelerator such as [[http://eaccelerator.net|eAccelerator]]
+  * Although it is not a requirement, you can use an accelerator such as http://eaccelerator.net
 
 **NOTE:** Apparently there were some recent changes as of mysql 5.5 that use the word ENGINE instead of TYPE in the SQL syntax of defining a new table.  I have yet to fix the installer to deal with this but in the mean time, you can do the following to fix up the xml definition:
-`sed "s/TYPE=/ENGINE=/g" /opt/ona/install/ona-table_schema.xml > /tmp/ona-table_schema.xml; cp /tmp/ona-table_schema.xml /opt/ona/install/ona-table_schema.xml`
+
+>  sed "s/TYPE=/ENGINE=/g" /opt/ona/install/ona-table_schema.xml > /tmp/ona-table_schema.xml; cp /tmp/ona-table_schema.xml /opt/ona/install/ona-table_schema.xml
 
 
 Steps
@@ -37,6 +38,7 @@ Upgrades
 Upgrades should automatically be detected and performed.  As usual MAKE A BACKUP FIRST!  Its likely that I screwed something up and your data will be ground into a fine dust.  Currently the autoupgrade of database elements only works when using a MySQL database.
 
 Quick steps for upgrade:
+
   * `tar -C /opt -zxvf ona-vX.X.X.tar.gz`  Or change -C /opt to wherever your installed it to on your system
   * `chown www-data /opt/ona/www/local/config` (or whatever your web server user is)
   * Point your broswer to http://localhost/ona
