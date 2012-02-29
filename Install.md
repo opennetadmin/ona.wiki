@@ -32,6 +32,7 @@ Steps
   * `touch /var/log/ona.log`  This is the default location for the ONA system log.
   * `chown www-data /opt/ona/www/local/config /var/log/ona.log` (or whatever your web server user is)
   * Point your broswer to http://localhost/ona (replace localhost with your server name if needed) and follow the install steps
+    * If needed you can manually run the installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
 
 Upgrades
 --------
