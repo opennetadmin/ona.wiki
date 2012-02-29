@@ -43,6 +43,7 @@ Quick steps for upgrade:
   * `tar -C /opt -zxvf ona-vX.X.X.tar.gz`  Or change -C /opt to wherever your installed it to on your system
   * `chown www-data /opt/ona/www/local/config` (or whatever your web server user is)
   * Point your broswer to http://localhost/ona
+    * If needed you can manually run the upgrade installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
   * After the license info you will be informed that an upgrade will occur.  Select ok to the upgrade (after your backups n stuff)
   * If there is any new database updates they should be applied and you should see a note about the upgrade_index being updated as well as version numbers.
   * Once in, should see the latest version number displayed on the dashboard.
@@ -51,4 +52,3 @@ Configuration
 -------------
   * There are a hand full of configuration options.  A user with the 'advanced' level of security can adjust these values via the 'Manage system config' option in the Admin menu.
   * Depending on the plugins you have installed, you may find other options available in this menu for those options.
-
