@@ -10,11 +10,6 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
   * While we are using the database abstraction system ADODB, the database creation scripts are all based off of MySQL .  So for the time being, MySQL is the only truly supported database.
   * Although it is not a requirement, you can use an accelerator such as http://eaccelerator.net
 
-**NOTE:** Apparently there were some recent changes as of mysql 5.5 that use the word ENGINE instead of TYPE in the SQL syntax of defining a new table.  I have yet to fix the installer to deal with this but in the mean time, you can do the following to fix up the xml definition:
-
->  sed "s/TYPE=/ENGINE=/g" /opt/ona/install/ona-table_schema.xml > /tmp/ona-table_schema.xml; cp /tmp/ona-table_schema.xml /opt/ona/install/ona-table_schema.xml
-
-
 Steps
 -----
   * Download the latest tar archive from http://opennetadmin.com/docs/download or download the zip or tarball copy from Github
