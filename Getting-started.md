@@ -3,7 +3,7 @@ Getting Started
 
 Once you have [installed](install) the application, simply point your browser to http://localhost/ona or appropriate link.  You will be presented with the ONA "desktop" which should look something like this:
 
-{{  :desktop.png?400  }}
+![desktop](https://github.com/opennetadmin/opennetadmin.github.com/raw/master/images/desktop.png)
 
 
 Desktop bar 
@@ -11,7 +11,7 @@ Desktop bar
 
 At the top of the desktop you will see the main bar.  This is similar to task bars of many OSes.  I'll describe each element from right to left:
 
-{{  docs:topbar.png?700  }}
+![topbar](https://gist.github.com/raw/4158908/7e5567f212be57cc7ad8577db12bb6273b643604/topbar.png)
 
   * Logout button. Click this to log out of the system, reverting the current user to the "guest" user.
   * Global help icon.  Click this to be directed to the global documentation link.
