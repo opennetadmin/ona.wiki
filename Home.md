@@ -3,5 +3,6 @@ OpenNetAdmin
   * [Install](wiki/Install)
   * [Uninstall](wiki/uninstall)
   * [Plugins](wiki/plugins)
-  * [Getting Started](wiki/Install)
-  * [Install](wiki/Install)
+  * [Getting Started](wiki/getting_started)
+  * [Common Tasks](wiki/common_tasks)
+  * [Basic Concepts](wiki/basic_concepts)
