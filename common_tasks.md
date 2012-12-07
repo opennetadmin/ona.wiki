@@ -5,7 +5,7 @@ OK, so you've installed ONA and you have selected your default domain of "exampl
 
 Lets assume a small company (or home network) that has an internet connection, a router, a few LANs and some hosts.  The following steps will walk you through a hypothetical environment to show you some of the common day to day activities.
 
-Here is a video walk through of a similar set of tasks for comparison.
+Here is a video walk through of a similar set of tasks for comparison. http://www.youtube.com/watch?v=MKAS-vP6_tg
 
 
 Add some subnets
