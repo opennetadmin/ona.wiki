@@ -1,6 +1,3 @@
-Basic Concepts
-==============
-
 Interface elements
 ==================
 
