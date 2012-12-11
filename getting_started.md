@@ -43,6 +43,7 @@ The section immediately below the trace bar is called the workspace.  It starts 
 First Tasks
 ===========
 
+  * There is some other information to know on the [Basic Concepts](basic_concepts) page.
   * To make any changes to data you will need to first log in as `admin` with a password of `admin`.
   * You can then define new users as required
   * As suggested in the center section, the first task you should perform is adding any additional DNS domains you have.  A DNS domain is required for adding any hosts to the system.  An initial default DNS domain should have been configured during the install procedure so you have at least one in the system at the start.
