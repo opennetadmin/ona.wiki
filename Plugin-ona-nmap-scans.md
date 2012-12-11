@@ -11,7 +11,7 @@ Install
 This plugin comes with the default installation of ONA but there are a few steps you must take to make it functional.
 
   * Click `Plugins->Manage Plugins` while logged in as an admin user
-  * Click the install icon for the ona_nmap_scans plugin {{http://opennetadmin.com/demo/images/silk/plugin_error.png}}
+  * Click the install icon for the ona_nmap_scans plugin ![plugin_error](images/plugin_error.png)
   * Follow any instructions it prompts you with.  They may or may not include the following (some user/group names may differ on various platforms):
     * `chown -R www-data /opt/ona/www/local/plugins`
     * `cp /opt/ona/www/plugins/ona_nmap_scans/nmap.xsl /opt/ona/www/local/nmap_scans/subnets/nmap.xsl`
@@ -25,7 +25,9 @@ This plugin comes with the default installation of ONA but there are a few steps
 
 Usage
 =====
-==== SCAN ====
+
+SCAN
+====
 You must first perform at least one scan to get initial data.  The scan is performed by the `/opt/ona/bin/nmap_scan_cron` tool.  Here is the usage information as displayed when you pass the `-h` flag to the script:
 
     Usage: nmap_scan_cron [-u] [-l] [-n x.x.x.x/NN] [-a]
@@ -47,11 +49,11 @@ You must first perform at least one scan to get initial data.  The scan is perfo
     in the interface table for each IP that shows as "up".
 
 
-This tool is expected to be ran from the same server that you have installed ONA on.  It will write the resulting scan data to the local `/opt/ona` directory.  If you wish to run reports on nmap scans that are ran from a different server, please refer to the "file" option described later under [[#CLI_Report|CLI Report]].
+This tool is expected to be ran from the same server that you have installed ONA on.  It will write the resulting scan data to the local `/opt/ona` directory.  If you wish to run reports on nmap scans that are ran from a different server, please refer to the "file" option described later under the CLI Report section.
 
 You should set this script to run via cron as often as possible.  It only takes a few seconds to scan an entire class C subnet (256 IP addresses).  I typically scan once a day around 11AM.  This way I catch laptops and other PCs that may be off at night. 
 
-If your system supports /etc/cron.d I would suggest placing a cron entry into /etc/cron.d/ona so that you can keep your ONA related cron jobs in one place.
+If your system supports `/etc/cron.d`, I would suggest placing a cron entry into `/etc/cron.d/ona` so that you can keep your ONA related cron jobs in one place.
 
 Report
 ======
@@ -60,18 +62,19 @@ Once you have ran nmap_scan_cron at least once, you should have the output files
   * Click `View->List Reports` then select ona_nmap_scans from the list
     OR
   * Navigate to a subnet you wish to view scan results and in the Reports box you will see an nmap scans report to view.
-{{  :docs:nmap_scan_example.png  }}
 
+![nmap_scan_example](images/nmap_scan_example.png)
 
 From here you can perform various actions on each entry.  These are suggested actions to help you get more accurate information on the database.  You must determine the proper action as the tool has no way of knowing things such as the fact that multiple IPs may be associated with a single host or that there are not other more appropriate DNS names.
 
-Also if you want to see a report based on ALL xml scans, then check the 'Show global issues' checkbox.  WARNING: depending on how many scan files you have, this could take a long time to generate.  Also, deleted subnets may still have old scan files remaining, these would show up as part of this global report.
+Also if you want to see a report based on ALL xml scans, then check the 'Show global issues' checkbox.  **WARNING**: depending on how many scan files you have, this could take a long time to generate.  Also, deleted subnets may still have old scan files remaining, these would show up as part of this global report.
 
-Clicking the 'Display RAW scan' link will show you the nmap output as formated by the nmap.xsl file in `/opt/ona/www/plugins/ona_nmap_scans`
+Clicking the 'Display RAW scan' link will show you the nmap output as formated by the `nmap.xsl` file in `/opt/ona/www/plugins/ona_nmap_scans`
+
 CLI Report
 ==========
 
-In addition to the GUI report, you can also run the report from the CLI.  This is done using the [[:utils:dcm.pl]] module called 'report_run'.  Here are a few examples:
+In addition to the GUI report, you can also run the report from the CLI.  This is done using the [dcm.pl](http://github.com/opennetadmin/dcm) module called 'report_run'.  Here are a few examples:
 
 **Basic Usage**
 
