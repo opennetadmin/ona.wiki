@@ -30,6 +30,22 @@ Steps
   * Point your broswer to http://localhost/ona (replace localhost with your server name if needed) and follow the install steps
     * If needed you can manually run the installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
     * You could also create the following file to invoke the installer: `touch /opt/ona/www/local/config/run_installer`
+  * Accept the GPL license.
+  * You will now have a screen like the following: [ona-install](images/ona-install.png)
+  * In the first box, ensure that all of the prerequisite checks are indicating 'Yes'.  If not, fix them and reload the page to refresh their status.
+  * Fill out the form (Help information is also in a box at the bottom of the form):
+    * Database host: This is the IP or DNS name of the server hosting your database.  This is usually `localhost` but can certainly point to any other server.
+    * Database type: Since we use ADODB we can use many database backends, Currently however only MySQL is actually supported. Hope to fix this soon!
+    * Database admin: This is the username of a user that can create databases and tables on your database server.  Many times this is `root`.
+    * Database admin password: The password for the admin user.
+    * Database name: Since ONA supports `contexts` a database name instance should be given.  You should always use `default` for your primary install.  Only adjust this value if you will be using contexts.  This name will be prefixed with `ona_` when created so you will see databases in your system called `ona_default` for example.
+    * Application database user name: This is a user that will be created on the database server to be used by the application for connections. This user will be granted permissions to update tables in our new database.  The default user is `ona_sys`.
+    * Application database user password: The password for our new user.
+    * Default domain name: This is the default name that the system will use when adding new hosts.  The domain will be created automatically for you in the system. It would typically be the name of the domain for your organization.
+  * Click create database.
+  * If all went well you should see the following information: [install-success](images/install-success.png)
+  * Click the `CLICK HERE TO START` link to begin.
+
 
 Upgrades
 --------
