@@ -12,9 +12,9 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
 
 Steps
 -----
-  * Download the latest tar archive from http://opennetadmin.com/docs/download or download the zip or tarball copy from Github
+  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/current.tar.gz
   * Create the directory where ONA will live.  I would suggest using `mkdir /opt/ona` but any other location would work as well.
-  * Issue the command `tar --strip-components=1 -C /opt/ona -zxvf ona-vX.X.X.tar.gz` to extract the archive into the /opt directory.  You can leave off, or change, the "-C /opt" part if you wish to extract it elsewhere.
+  * Issue the command `tar --strip-components=1 -C /opt/ona -zxvf current.tar.gz` to extract the archive into the /opt/ona directory.  You can leave off, or change, the "-C /opt" part if you wish to extract it elsewhere.
   * Add a symlink in your web server root that points ona -> /opt/ona/www.  An example would be: `ln -s /opt/ona/www /var/www/ona` assuming your apache root is /var/www.  An alternative to a symlink could be to add something like the following to your apache configuration:
 
 >     Alias /ona "/opt/ona/www/"
