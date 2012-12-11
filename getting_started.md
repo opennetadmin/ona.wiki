@@ -48,3 +48,4 @@ First Tasks
   * As suggested in the center section, the first task you should perform is adding any additional DNS domains you have.  A DNS domain is required for adding any hosts to the system.  An initial default DNS domain should have been configured during the install procedure so you have at least one in the system at the start.
   * In order to add any hosts to the system you must create subnets to place hosts into.
   * Now that you have at least one subnet and DNS domain, you can now start creating hosts and interfaces.
+  * Go to the [Common Tasks](common_tasks) page for more information.
