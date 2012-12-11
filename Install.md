@@ -15,7 +15,7 @@ Steps
   * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/current.tar.gz
   * Create the directory where ONA will live.  I would suggest using `mkdir /opt/ona` but any other location would work as well.
   * Issue the command `tar --strip-components=1 -C /opt/ona -zxvf current.tar.gz` to extract the archive into the /opt/ona directory.  You can leave off, or change, the "-C /opt" part if you wish to extract it elsewhere.
-  * Add a symlink in your web server root that points ona -> /opt/ona/www.  An example would be: `ln -s /opt/ona/www /var/www/ona` assuming your apache root is /var/www.  An alternative to a symlink could be to add something like the following to your apache configuration:
+  * Add a symlink in your web server root that points `ona -> /opt/ona/www`.  An example would be: `ln -s /opt/ona/www /var/www/ona` assuming your apache root is `/var/www`.  An alternative to a symlink could be to add something like the following to your apache configuration:
 
 >     Alias /ona "/opt/ona/www/"
 >     <Directory "/opt/ona/www/">
@@ -31,7 +31,10 @@ Steps
     * If needed you can manually run the installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
     * You could also create the following file to invoke the installer: `touch /opt/ona/www/local/config/run_installer`
   * Accept the GPL license.
-  * You will now have a screen like the following: [ona-install](images/ona-install.png)
+  * You will now have a screen like the following: 
+
+![ona-install](images/ona-install.png)
+
   * In the first box, ensure that all of the prerequisite checks are indicating 'Yes'.  If not, fix them and reload the page to refresh their status.
   * Fill out the form (Help information is also in a box at the bottom of the form):
     * Database host: This is the IP or DNS name of the server hosting your database.  This is usually `localhost` but can certainly point to any other server.
@@ -43,7 +46,10 @@ Steps
     * Application database user password: The password for our new user.
     * Default domain name: This is the default name that the system will use when adding new hosts.  The domain will be created automatically for you in the system. It would typically be the name of the domain for your organization.
   * Click create database.
-  * If all went well you should see the following information: [install-success](images/install-success.png)
+  * If all went well you should see the following information:
+ 
+![install-success](images/install-success.png)
+
   * Click the `CLICK HERE TO START` link to begin.
 
 
