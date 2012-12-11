@@ -16,17 +16,17 @@ Log into your mysql database as an administrator who can drop databases.
     +-------------+
     | Databases   |
     +-------------+
-    | default_ona |
+    | oan_default |
     | mysql       |
     | test        |
     +-------------+
 
 
-You should see your ONA instance(s) listed there.  By default it should be `default_ona`.
+You should see your ONA instance(s) listed there.  By default it should be `oan_default`.
 
 Then drop the data as follows:
 
-    mysql> drop database default_ona;
+    mysql> drop database ona_default;
 
 
 Delete application
@@ -45,10 +45,10 @@ You should also remove any apache configuration for the vhost or directory path.
   * If you created a symlink in your web server root, then simply remove it using `rm /var/www/ona` assuming your apache root is `/var/www`.
   * If you added a directory or vhost statement to your apache configuration, simply remove the following statements.  **NOTE** This configuration block was in our [installation](install) instructions and may not be exactly what you used.
 
-        Alias /ona "/opt/ona/www/"
-        <Directory "/opt/ona/www/">
-            Options Indexes MultiViews FollowSymLinks
-            AllowOverride All
-            Order allow,deny
-            allow from all
-        </Directory>
+>        Alias /ona "/opt/ona/www/"
+>       <Directory "/opt/ona/www/">
+>            Options Indexes MultiViews FollowSymLinks
+>            AllowOverride All
+>            Order allow,deny
+>            allow from all
+>        </Directory>
