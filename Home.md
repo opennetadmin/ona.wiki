@@ -1,4 +1,5 @@
-OpenNetAdmin
+===
+### Welcome to the OpenNetAdmin documentation wiki!
 
   * [Install](wiki/Install)
   * [Uninstall](wiki/uninstall)
