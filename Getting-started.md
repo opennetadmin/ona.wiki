@@ -1,4 +1,4 @@
-Getting Started
+Getting started
 ===============
 
 Once you have [installed](install) the application, simply point your browser to http://localhost/ona or appropriate link.  You will be presented with the ONA "desktop" which should look something like this:
