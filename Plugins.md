@@ -2,22 +2,22 @@
 
 The release v10.05.24 is the first release of ONA the provides the plugin framework.  This framework is an initial start so it will likely go through quite a bit of change as it develops along.  By default the NMAP plugin will come with ONA.
 
-{{  :docs:manage_plugins.png  }}
+![Manage Plugins](images/manage_plugins.png)
 
 
 ## Install
 
 To install a plugin, simply untar/unzip it into the `/opt/ona/www/local/plugins` directory.  Once you have placed the plugin into this directory, it should be visible in the "Plugins -> Manage Plugins" menu option. Simply find it in the list and click the Install icon and follow any instructions. 
 
-  * ![err](http://opennetadmin.com/demo/images/silk/plugin_error.png) - Install dialog, click this to complete plugin installation
-  * ![help](http://opennetadmin.com/demo/images/silk/help.png) - Help icon, takes you to the plugins online documentation (if one exists)
-  * ![plugin](http://opennetadmin.com/demo/images/silk/plugin.png) - Activate or deactivate a plugin.  If the icon is green the plugin is active, if it is grey it is inactive.  Click to toggle.
+  * ![err](http://demo.opennetadmin.com/images/silk/plugin_error.png) - Install dialog, click this to complete plugin installation
+  * ![help](http://demo.opennetadmin.com/images/silk/help.png) - Help icon, takes you to the plugins online documentation (if one exists)
+  * ![plugin](http://demo.opennetadmin.com/images/silk/plugin.png) - Activate or deactivate a plugin.  If the icon is green the plugin is active, if it is grey it is inactive.  Click to toggle.
 
 ## Available Plugins
 The following is a list of plugins that I currently have in development.  Most are functional, others are not quite ready for prime time.  I'll try and release them as they become useful for general consumption.
 
 <table><tr><th>Name</th><th>Description</th></tr>
-<tr><td>[[plugins/ona_nmap_scans]]</td><td>Perform nmap based network audits and compare the results to data in ONA</td></tr>
+<tr><td>[plugins/ona_nmap_scans](plugin-ona-nmap-scans)</td><td>Perform nmap based network audits and compare the results to data in ONA</td></tr>
 <tr><td><a href=http://github.com/opennetadmin/rack_maint>rack_maint</a></td><td>Track device location in physical racks</td></tr>
 <tr><td>[[plugins/puppet_facts]]</td><td>Gather puppet facts from puppetmaster servers and store those facts with the hosts in ONA</td></tr>
 <tr><td>[[plugins/puppet_external_nodes]]</td><td>define external node attributes for hosts in ONA.  Allows puppet to use ONA as an external nodes source instead of using nodes.pp</td></tr>
