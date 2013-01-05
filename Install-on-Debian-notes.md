@@ -27,7 +27,7 @@ as I downloaded zip files to install ona this was needed :
 
 ## configure / run  ona
 
-this warning shows up every time /opt/ona/bin/dcm.pl is run :
+this warning shows up every time /opt/ona/bin/dcm.pl is run : [ this was fixed in recent dcm.pl versions ].
 `
 ++ /opt/ona/bin/dcm.pl -r host_add host=fbc44.fantinibakery.com type=2 ip=10.100.100.44 mac=00:1F:33:F2:99:BB
 
