@@ -6,7 +6,7 @@ feel free to delete all or parts and replace with something better.  if ona is t
 the 1-st time using this wiki software .  please better format  this page
 
 ## install debs
-`aptitude install  apache2 mysql-server mysql-client  php5 php5-mysql libapache2-mod-php5`
+`aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5`
 
 it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 
