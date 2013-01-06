@@ -6,14 +6,17 @@ feel free to delete all or parts and replace with something better.  if ona is t
 the 1-st time using this wiki software .  please better format  this page
 
 ## install debs
-`aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5`
+<pre>
+aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5
+</pre>
 
 it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 
 ## configure debs
 TBD : running  this:
-`/opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24`
-
+<pre>
+/opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
+</pre>
 caused ping and rsync to get  'out of buffers' error.  
 TBD : get exact error message and how to reproduce.
 
@@ -23,21 +26,27 @@ TBD : get exact error message and how to reproduce.
 just followed  main ona install page.. but may put commands i used next time to use for copy and paste.
 
 as I downloaded zip files to install ona this was needed :
-'aptitude install unzip'
+<pre>
+aptitude install unzip
+</pre>
 
 ## configure / run  ona
 
 this warning shows up every time /opt/ona/bin/dcm.pl is run : [ this was fixed in recent dcm.pl versions ].
-`
+
+<pre>
 ++ /opt/ona/bin/dcm.pl -r host_add host=fbc44.fantinibakery.com type=2 ip=10.100.100.44 mac=00:1F:33:F2:99:BB
 
 Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 249.
 
 Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 304.
-`
+</pre>
 
-release 1.21 fixes that . this os from dcm.pl change log with in the file:
-Changelog:
-      07/05/2012 - v1.21 - Matt Pascoe
-          - Fix deprication warnings about qw
+release 1.21 fixes that . this is from dcm.pl change log with in the file:
 
+<pre>
+##  Changelog:
+##
+##      07/05/2012 - v1.21 - Matt Pascoe
+##          - Fix deprication warnings about qw
+</pre>
