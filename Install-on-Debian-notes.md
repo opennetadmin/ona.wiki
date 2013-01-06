@@ -35,3 +35,9 @@ Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 249.
 
 Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 304.
 `
+
+release 1.21 fixes that . this os from dcm.pl change log with in the file:
+Changelog:
+      07/05/2012 - v1.21 - Matt Pascoe
+          - Fix deprication warnings about qw
+
