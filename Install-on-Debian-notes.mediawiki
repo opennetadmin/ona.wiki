@@ -80,11 +80,12 @@ Configure tinydns builds from ONA
 
 tinydns notes:
 
-  * [read this](http://www.djbdnsrocks.org/single/under_hood.htm) for good basic info on the setup.
-  * `svscan` watches services and ensures they are always running.
-  * `svc -u /service/dnscache`  ## start dnscache service
-  * `svstat /service/dnscache` ## check the status of the dnscache service
-  * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
+* http://www.djbdnsrocks.org/single/under_hood.htm is a good link for good basic info on the setup.
+* `svscan` watches services and ensures they are always running.
+* `svc -u /service/dnscache`  ## start dnscache service
+* `svstat /service/dnscache` ## check the status of the dnscache service
+* `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
+
 
 
 
