@@ -50,37 +50,41 @@ release 1.21 fixes that . this is from dcm.pl change log with in the file:
 We're going to use djbdns  . 
 
 
+Install services
 # download debian package from  http://packages.debian.org/sid/djbdns
 # dpkg -i djbdns_1.05-8_i386.deb  ## or djbdns_1.05-8_amd64.deb  etc..
 # apt-get install daemontools-run ucspi-tcp make
+Add users
 # groupadd dnscache; useradd -g dnscache dnscache; useradd -g dnscache dnslog
 # groupadd tinydns; useradd -g tinydns tinydns
+Configure dnscache
 # dnscache-conf dnscache dnslog /var/dnscache 10.100.100.100
 # ln -s /etc/service /service
 # ln -s /var/dnscache /service 
 # adjust /service/dnscache/root/ip and servers settings
+Configure tinydns
 # tinydns-conf tinydns dnslog /var/tinydns 10.100.100.105
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
 ## update the Makefile in tinydns/root so it wont break things ## FIXME
 # add new dedicated dnscache and tinydns interfaces to /etc/networking/interfaces
-
-# mkdir /opt/ona/etc/tinydns
-# mkdir /opt/ona/etc/tinydns/<serverFQDN>
+Configure tinydns builds from ONA
+# mkdir -p /opt/ona/etc/tinydns/[serverFQDN]
 # create a Makefile in the serverFQDN dir ## document this in more detail
-# make init-header
-
+# cd /opt/ona/etc/tinydns/[serverFQDN];make init-header
 # add entry to /etc/cron.d/ona to rebuild DNS on a regular interval (15 mins is good).  Add one line for each dns server to be built
-'''
-# Rebuild DNS configuration file and restart daemon 
-*/15  * * * * root /opt/ona/bin/build_tinydns -t -s <serverFQDN> > /dev/null 2>&1
-'''
+   # Rebuild DNS configuration file and restart daemon 
+   */15  * * * * root /opt/ona/bin/build_tinydns -t -s [serverFQDN] > /dev/null 2>&1
 
 
 
+tinydns notes:
 
-# svc -u /service/dnscache  ## start dnscache service
-
+  * [read this](http://www.djbdnsrocks.org/single/under_hood.htm) for good basic info on the setup.
+  * `svscan` watches services and ensures they are always running.
+  * `svc -u /service/dnscache`  ## start dnscache service
+  * `svstat /service/dnscache` ## check the status of the dnscache service
+  * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
 
 
 
