@@ -49,9 +49,10 @@ release 1.21 fixes that . this is from dcm.pl change log with in the file:
 = djbdns =
 We're going to use djbdns  . 
 
+
 # download debian package from  http://packages.debian.org/sid/djbdns
-# dpkg -i djbdns_1.05-8_amd64.deb  # or djbdns_1.05-8_i386.deb
-# list contents  of pkg: dpkg-deb -c djbdns_1.05-8_i386.deb
+# dpkg -i djbdns_1.05-8_i386.deb  ## or djbdns_1.05-8_amd64.deb  etc..
+# contents  of  djbdns :
 <pre>
 # dpkg-deb -c djbdns_1.05-8_i386.deb
 drwxr-xr-x root/root         0 2010-04-12 06:56 ./
