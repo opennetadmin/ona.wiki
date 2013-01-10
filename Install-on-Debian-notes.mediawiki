@@ -63,10 +63,19 @@ We're going to use djbdns  .
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
 ## update the Makefile in tinydns/root so it wont break things ## FIXME
+# add new dedicated dnscache and tinydns interfaces to /etc/networking/interfaces
 
 # mkdir /opt/ona/etc/tinydns
 # mkdir /opt/ona/etc/tinydns/<serverFQDN>
 # create a Makefile in the serverFQDN dir ## document this in more detail
+# make init-header
+
+# add entry to /etc/cron.d/ona to rebuild DNS on a regular interval (15 mins is good).  Add one line for each dns server to be built
+'''
+# Rebuild DNS configuration file and restart daemon 
+*/15  * * * * root /opt/ona/bin/build_tinydns -t -s <serverFQDN> > /dev/null 2>&1
+'''
+
 
 
 
