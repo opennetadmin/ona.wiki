@@ -74,8 +74,6 @@ echo "#data.cdb: data
 #       /usr/bin/tinydns-data " > /service/tinydns/root/Makefile
 </pre>
 
- edit /service/tinydns/root/Makefile
-
 Add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces. For example:
 <pre>
 auto lo
