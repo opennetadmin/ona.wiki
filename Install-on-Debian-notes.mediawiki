@@ -12,7 +12,8 @@ it is not certain that all the above are needed. got suggested debs from 'lamp d
 * configure
 
 
-TBD : running  this:
+=TBD=
+*running  this:
 <pre>
 /opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
 </pre>
