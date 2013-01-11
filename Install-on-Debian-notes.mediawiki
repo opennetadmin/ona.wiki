@@ -25,7 +25,7 @@ echo "/opt/ona" >> /etc/onabase
 }
 </pre>
 
-this warning shows up every time /opt/ona/bin/dcm.pl is run : [ this was fixed in recent dcm.pl versions ].
+this warning shows up every time /opt/ona/bin/dcm.pl is run :  this was fixed in recent dcm.pl versions.
 
 <pre>
 # /opt/ona/bin/dcm.pl -r host_add host=fbc44.fantinibakery.com type=2 ip=10.100.100.44 mac=00:1F:33:F2:99:BB
