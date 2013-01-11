@@ -66,7 +66,14 @@ Configure tinydns
 # tinydns-conf tinydns dnslog /var/tinydns 10.100.100.105
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
-## update the Makefile in tinydns/root so it wont break things ## FIXME
+
+Update the Makefile in tinydns/root so it wont break things ## FIXME
+<pre>
+echo "#data.cdb: data
+#       /usr/bin/tinydns-data " >> /service/tinydns/root/Makefile
+</pre>
+
+ edit /service/tinydns/root/Makefile
 
 Add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces. For example:
 <pre>
@@ -109,7 +116,6 @@ tinydns notes:
 * `svc -u /service/dnscache`  ## start dnscache service
 * `svstat /service/dnscache` ## check the status of the dnscache service
 * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
-
 
 
 
