@@ -1,24 +1,13 @@
 * ona using debian wheezy
 these are notes from first install on 2012-12 using Wheezy.
 
-
-* install debs
+= install debs=
 <pre>
 aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5 unzip
 </pre>
 
 it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 
-* configure
-
-
-=TBD=
-*running  this:
-<pre>
-/opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
-</pre>
-caused ping and rsync to get  'out of buffers' error.  
-TBD : get exact error message and how to reproduce.
 
 
 
@@ -34,7 +23,7 @@ echo "/opt/ona" >> /etc/onabase
 </pre>
 
 
-*  log rotate .  example /etc/logrotate.d/ona :
+*log rotate .  example /etc/logrotate.d/ona :
 <pre>
 /var/log/ona.log      {
   rotate 12
@@ -62,6 +51,8 @@ release 1.21 fixes that . this is from dcm.pl change log with in the file:
 ##          - Fix deprication warnings about qw
 </pre>
 
+
+
 = sendEmail =
 perl program needed to get emails if errors in  build_dhcpd  and probably other build_* .
 
@@ -82,9 +73,19 @@ PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 */15  * * * * root /opt/ona/bin/build_tinydns -t -s fbc117.fantinibakery.com > /dev/null  # 2>&1
 </pre>
 
+=TBD=
+*running  this:
+<pre>
+/opt/ona/bin/nmap_scan_cron -u -a
+# or this sometimes:
+/opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
+</pre>
+caused ping and rsync to get  'out of buffers' error.  
+TBD : get exact error message and how to reproduce.
+
 
 = djbdns =
-We're going to use djbdns  . 
+this section should be moved to its own page.
 
 
 Install services
