@@ -58,7 +58,7 @@ Add users
 # groupadd dnscache; useradd -g dnscache dnscache; useradd -g dnscache dnslog
 # groupadd tinydns; useradd -g tinydns tinydns
 Configure dnscache
-# dnscache-conf dnscache dnslog /var/dnscache 10.100.100.100
+# dnscache-conf dnscache dnslog /var/dnscache 10.100.100.107
 # ln -s /etc/service /service
 # ln -s /var/dnscache /service 
 # adjust /service/dnscache/root/ip and servers settings
