@@ -6,8 +6,7 @@ aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapac
 </pre>
 I'm not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 =install ona=
-just followed  main ona install page.. but may put commands i used next time to use for copy and paste.
-
+just followed  main ona install page at https://github.com/opennetadmin/ona/wiki/Install .
 =configure  =
 */etc/ona
 <pre>
