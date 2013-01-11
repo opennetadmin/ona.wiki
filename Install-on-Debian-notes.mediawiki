@@ -29,7 +29,7 @@ aptitude install unzip
 
 * configure / run  ona
 
-*  log rotate . /etc/logrotate.d/ona :
+*  log rotate .  example /etc/logrotate.d/ona :
 <pre>
 /var/log/ona.log      {
   rotate 12
