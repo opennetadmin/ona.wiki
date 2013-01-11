@@ -84,6 +84,7 @@ caused ping and rsync to get  'out of buffers' error.
 TBD : get exact error message and how to reproduce.
 
 = dhcp =
+*ona easily handles generating a dhcpd.conf . of course the data needs to be loaded in to ona first.
 *install
  aptitude install isc-dhcp-server
 *configure
