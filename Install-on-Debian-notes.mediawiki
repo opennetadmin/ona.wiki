@@ -68,9 +68,10 @@ Configure tinydns
 # rm /service/tinydns/root/add-*
 
 Update the Makefile in tinydns/root so it wont break things ## FIXME
+* TBD:  check this:
 <pre>
 echo "#data.cdb: data
-#       /usr/bin/tinydns-data " >> /service/tinydns/root/Makefile
+#       /usr/bin/tinydns-data " > /service/tinydns/root/Makefile
 </pre>
 
  edit /service/tinydns/root/Makefile
