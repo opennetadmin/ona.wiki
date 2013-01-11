@@ -81,13 +81,13 @@ iface eth0 inet static
 
 auto eth0:dnscache1
 iface eth0:dnscache1 inet static
-        address 10.100.100.106
+        address 10.100.100.105
         netmask 255.255.0.0
 
 
 auto eth0:tinydns1
 iface eth0:tinydns1 inet static
-        address 10.100.100.108
+        address 10.100.100.107
         netmask 255.255.0.0
 </pre>
 
