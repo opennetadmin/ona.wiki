@@ -87,15 +87,8 @@ echo "#data.cdb: data
 
 Add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces. For example:
 <pre>
-auto lo
-iface lo inet loopback
 
-auto eth0
-iface eth0 inet static
-        address 10.100.100.117
-        netmask 255.255.0.0
-        gateway 10.100.100.2
-
+# add: 
 
 auto eth0:dnscache1
 iface eth0:dnscache1 inet static
