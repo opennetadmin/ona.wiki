@@ -57,6 +57,27 @@ release 1.21 fixes that . this is from dcm.pl change log with in the file:
 ##          - Fix deprication warnings about qw
 </pre>
 
+= sendEmail =
+perl program needed to get emails if errors in  build_dhcpd  and probably other build_* .
+
+get at http://caspian.dotconf.net/menu/Software/SendEmail/ .  is that avail to install as a deb?
+
+exctact to /usr/local/bin/
+
+= cron =
+sample /etc/cron.d/ona
+<pre>
+SHELL=/bin/sh
+PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Rebuild DHCPD configuration file and restart daemon 
+*/15  * * * * root /opt/ona/bin/build_dhcpd > /dev/null  # 2>&1
+
+# Rebuild DNS configuration file and restart daemon 
+*/15  * * * * root /opt/ona/bin/build_tinydns -t -s fbc117.fantinibakery.com > /dev/null  # 2>&1
+</pre>
+
+
 = djbdns =
 We're going to use djbdns  . 
 
