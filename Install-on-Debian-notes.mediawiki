@@ -1,27 +1,18 @@
 * ona using debian wheezy
 these are notes from first install on 2012-12 using Wheezy.
-
 = install debs=
 <pre>
 aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5 unzip
 </pre>
-
-it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
-
-
-
-
+I'm not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 =install ona=
 just followed  main ona install page.. but may put commands i used next time to use for copy and paste.
 
-
 =configure  =
-
 */etc/ona
 <pre>
 echo "/opt/ona" >> /etc/onabase
 </pre>
-
 
 *log rotate .  example /etc/logrotate.d/ona :
 <pre>
@@ -98,11 +89,11 @@ ln -s /opt/ona/etc/dhcpd/dhcpd.conf.ona dhcpd.conf
 *we had 200+ dhcp fixed lease entried in dhcpd.conf . i used this to import into ona.
 
 *http://opennetadmin.com/docs/utils/dcm.pl
-<pre>
-  mkdir /opt/ona/bin
-  download  dcm.pl  , extract files  and install  dcm.conf to /etc/  and
-  dcm.pl to /opt/ona/bin
-</pre>
+:download  dcm.pl  , extract files  and 
+
+install  dcm.conf to /etc/   . AFAIK you'll need to set   'login ' and   'passwd' to a user account set up in ona gui . you should not use the default user , add a user ...  
+
+put  dcm.pl to /opt/ona/bin/
 
 *Export:  get this: https://gist.github.com/4039747 An AWK script to parse ISC dhcpd configuration files into a CSV for use by dcm.pl to load into OpenNetAdmin . check dhcpparse.awk then make it executable . and never run as root. 
 *i just used the fixed leases in our old dhcpd.conf .  the import may be able to get more then that..
