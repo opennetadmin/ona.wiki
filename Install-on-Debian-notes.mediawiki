@@ -4,15 +4,12 @@ these are notes from first install on 2012-12 using Wheezy.
 
 * install debs
 <pre>
-aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5
+aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5 unzip
 </pre>
 
 it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 
 * configure
-<pre>
-echo "/opt/ona" >> /etc/onabase
-</pre>
 
 
 TBD : running  this:
@@ -27,12 +24,14 @@ TBD : get exact error message and how to reproduce.
 * install ona
 just followed  main ona install page.. but may put commands i used next time to use for copy and paste.
 
-as I downloaded zip files to install ona this was needed :
-<pre>
-aptitude install unzip
-</pre>
 
 * configure / run  ona
+
+*/etc/ona
+<pre>
+echo "/opt/ona" >> /etc/onabase
+</pre>
+
 
 *  log rotate .  example /etc/logrotate.d/ona :
 <pre>
