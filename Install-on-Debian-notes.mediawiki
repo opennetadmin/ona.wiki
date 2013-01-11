@@ -104,6 +104,7 @@ ln -s /opt/ona/etc/dhcpd/dhcpd.conf.ona dhcpd.conf
 </pre>
 
 *Export:  get this: https://gist.github.com/4039747 An AWK script to parse ISC dhcpd configuration files into a CSV for use by dcm.pl to load into OpenNetAdmin . check dhcpparse.awk then make it executable . and never run as root. 
+*i just used the fixed leases in our old dhcpd.conf .  the import may be able to get more then that..
 
   cat dhcpd.conf | ./dhcpparse.awk > fo
 
