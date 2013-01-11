@@ -106,9 +106,6 @@ put  dcm.pl to /opt/ona/bin/
 
 
 = djbdns =
-this section should be moved to its own page.
-
-
 Install services
 # download debian package from  http://packages.debian.org/sid/djbdns
 # dpkg -i djbdns_1.05-8_i386.deb  ## or djbdns_1.05-8_amd64.deb  etc..
