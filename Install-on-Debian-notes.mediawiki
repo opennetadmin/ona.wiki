@@ -83,6 +83,27 @@ PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 caused ping and rsync to get  'out of buffers' error.  
 TBD : get exact error message and how to reproduce.
 
+= dhcp =
+
+== import existing dhcpd.conf ==
+*we had 200+ dhcp fixed lease entried in dhcpd.conf . i used this to import into ona.
+
+http://opennetadmin.com/docs/utils/dcm.pl
+  mkdir /opt/ona/bin
+  download  , extract files  and install  dcm.conf to /etc/  and
+  dcm.pl to /opt/ona/bin
+
+
+Export:  get this: https://gist.github.com/4039747 An AWK script to parse ISC dhcpd configuration files into a CSV for use by dcm.pl to load into OpenNetAdmin
+
+  cat dhcpd.conf | ./dhcpparse.awk > fo
+
+
+  
+Import.  edit the lines so thay look like this. use vim or sed.
+
+ /opt/ona/bin/dcm.pl  -r host_add  ip=10.100.100.44 mac=00:1F:33:F2:99:BB  host=fbc44.fantinibakery.com type=2
+
 
 = djbdns =
 this section should be moved to its own page.
