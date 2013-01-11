@@ -11,11 +11,11 @@ it is not certain that all the above are needed. got suggested debs from 'lamp d
 
 
 
-* install ona
+=install ona=
 just followed  main ona install page.. but may put commands i used next time to use for copy and paste.
 
 
-* configure / run  ona
+=configure  =
 
 */etc/ona
 <pre>
