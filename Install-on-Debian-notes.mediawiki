@@ -67,7 +67,30 @@ Configure tinydns
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
 ## update the Makefile in tinydns/root so it wont break things ## FIXME
-# add new dedicated dnscache and tinydns interfaces to /etc/networking/interfaces
+# add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces  , example:
+<pre>
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+        address 10.100.100.117
+        netmask 255.255.0.0
+        gateway 10.100.100.2
+
+
+auto eth0:dnscache1
+iface eth0:dnscache1 inet static
+        address 10.100.100.106
+        netmask 255.255.0.0
+
+
+auto eth0:tinydns1
+iface eth0:tinydns1 inet static
+        address 10.100.100.108
+        netmask 255.255.0.0
+</pre>
+
 Configure tinydns builds from ONA
 # mkdir -p /opt/ona/etc/tinydns/[serverFQDN]
 # create a Makefile in the serverFQDN dir ## document this in more detail
