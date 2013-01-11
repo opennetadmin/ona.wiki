@@ -67,7 +67,8 @@ Configure tinydns
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
 ## update the Makefile in tinydns/root so it wont break things ## FIXME
-# add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces  , example:
+
+add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces  , example:
 <pre>
 auto lo
 iface lo inet loopback
