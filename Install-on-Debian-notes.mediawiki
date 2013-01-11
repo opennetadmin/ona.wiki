@@ -29,6 +29,17 @@ aptitude install unzip
 
 * configure / run  ona
 
+*  log rotate . /etc/logrotate.d/ona :
+<pre>
+/var/log/ona.log      {
+  rotate 12
+  size 100k
+  compress
+  missingok
+  notifempty
+}
+</pre>
+
 this warning shows up every time /opt/ona/bin/dcm.pl is run : [ this was fixed in recent dcm.pl versions ].
 
 <pre>
@@ -115,7 +126,6 @@ tinydns notes:
 * `svc -u /service/dnscache`  ## start dnscache service
 * `svstat /service/dnscache` ## check the status of the dnscache service
 * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
-
 
 
 
