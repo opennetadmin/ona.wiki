@@ -9,7 +9,12 @@ aptitude install  apache2 mysql-server mysql-client nmap php5 php5-mysql libapac
 
 it is not certain that all the above are needed. got suggested debs from 'lamp debian' search.
 
-* configure debs
+* configure
+<pre>
+echo "/opt/ona" >> /etc/onabase
+</pre>
+
+
 TBD : running  this:
 <pre>
 /opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
