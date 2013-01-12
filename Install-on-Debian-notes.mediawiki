@@ -159,6 +159,8 @@ DIRNAME = $(shell basename ${CURDIR})
 # example:
 # mkdir .ssh
 # ssh-keygen -f .ssh/tinydns-ona-key 
+## and copy to secondary. 
+# ssh-copy-id -i .ssh/tinydns-ona-key.pub  Secondary-dns-server
 
 # Copy the data to remote machine(s), this will also activate it on that remote server
 remote: data.cdb
@@ -199,6 +201,5 @@ tinydns notes:
 * `svc -u /service/dnscache`  ## start dnscache service
 * `svstat /service/dnscache` ## check the status of the dnscache service
 * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
-
 
 
