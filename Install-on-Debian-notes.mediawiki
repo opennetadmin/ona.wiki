@@ -106,7 +106,7 @@ put  dcm.pl to /opt/ona/bin/
 
 = djbdns =
 Install services
-# download debian package from  http://packages.debian.org/sid/djbdns
+# download debian package from  http://packages.debian.org/sid/djbdns . ( unless "aptitude install djbdns" works ) .
 # dpkg -i djbdns_1.05-8_i386.deb  ## or djbdns_1.05-8_amd64.deb  etc..
 # apt-get install daemontools-run ucspi-tcp make
 Add users
