@@ -149,13 +149,12 @@ Configure tinydns builds from ONA
 # mkdir -p /opt/ona/etc/tinydns/[serverFQDN]
 # create a Makefile in the serverFQDN dir:
 <pre>
-echo "# The DIRNAME variable gets the directory name that this makefile is in.
+# The DIRNAME variable gets the directory name that this makefile is in.
 # The name of the directory must be the FQDN of the server to send the data.cdb file to
 # This is done because the build_tinydns script invokes make with --directory
 DIRNAME = $(shell basename ${CURDIR})
 
-# Also the ssh keys should be stored in this directory as well under .ssh/id_dsa or similar.
-
+# Also the ssh keys should be stored in this directory as well under .ssh/
 # example:
 # mkdir .ssh
 # ssh-keygen -f .ssh/tinydns-ona-key 
