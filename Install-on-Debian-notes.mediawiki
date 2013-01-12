@@ -27,7 +27,7 @@ echo "/opt/ona" >> /etc/onabase
 this warning shows up every time /opt/ona/bin/dcm.pl is run :  this was fixed in recent dcm.pl versions.
 
 <pre>
-# /opt/ona/bin/dcm.pl -r host_add host=fbc44.fantinibakery.com type=2 ip=10.100.100.44 mac=00:1F:33:F2:99:BB
+# /opt/ona/bin/dcm.pl -r host_add host=host1.example.com type=2 ip=10.100.100.44 mac=00:1F:33:F2:99:BB
 
 Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 249.
 Use of qw(...) as parentheses is deprecated at /opt/ona/bin/dcm.pl line 304.
@@ -60,7 +60,7 @@ PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 */15  * * * * root /opt/ona/bin/build_dhcpd > /dev/null  # 2>&1
 
 # Rebuild DNS configuration file and restart daemon 
-*/15  * * * * root /opt/ona/bin/build_tinydns -t -s fbc117.fantinibakery.com > /dev/null  # 2>&1
+*/15  * * * * root /opt/ona/bin/build_tinydns -t -s dnshost1.example.com > /dev/null  # 2>&1
 </pre>
 
 =TBD=
