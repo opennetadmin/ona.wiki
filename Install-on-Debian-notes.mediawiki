@@ -113,20 +113,19 @@ Add users
 # groupadd dnscache; useradd -g dnscache dnscache; useradd -g dnscache dnslog
 # groupadd tinydns; useradd -g tinydns tinydns
 Configure dnscache
-# dnscache-conf dnscache dnslog /var/dnscache 10.100.100.107
+# dnscache-conf dnscache dnslog /var/dnscache 10.100.100.105
 # ln -s /etc/service /service
 # ln -s /var/dnscache /service 
 # adjust /service/dnscache/root/ip and servers settings
 Configure tinydns
-# tinydns-conf tinydns dnslog /var/tinydns 10.100.100.105
+# tinydns-conf tinydns dnslog /var/tinydns 10.100.100.107
 # ln -s /var/tinydns /service
 # rm /service/tinydns/root/add-*
-
-Update the Makefile in tinydns/root so it wont break things ## FIXME
-* TBD:  check this:
+# Update the Makefile in tinydns/root so it wont break things
 <pre>
-echo "#data.cdb: data
-#       /usr/bin/tinydns-data " > /service/tinydns/root/Makefile
+echo "# Do not edit data on this computer! data.cdb is copied from another location.
+# The following line protects data.cdb by stopping make.
+9" > /service/tinydns/root/data
 </pre>
 
 Add new dedicated dnscache and tinydns interfaces to /etc/network/interfaces. For example:
@@ -148,7 +147,44 @@ iface eth0:tinydns1 inet static
 
 Configure tinydns builds from ONA
 # mkdir -p /opt/ona/etc/tinydns/[serverFQDN]
-# create a Makefile in the serverFQDN dir ## document this in more detail
+# create a Makefile in the serverFQDN dir:
+<pre>
+echo "# The DIRNAME variable gets the directory name that this makefile is in.
+# The name of the directory must be the FQDN of the server to send the data.cdb file to
+# This is done because the build_tinydns script invokes make with --directory
+DIRNAME = $(shell basename ${CURDIR})
+
+# Also the ssh keys should be stored in this directory as well under .ssh/id_dsa or similar.
+
+# example:
+# mkdir .ssh
+# ssh-keygen -f .ssh/tinydns-ona-key 
+
+# Copy the data to remote machine(s), this will also activate it on that remote server
+remote: data.cdb
+	@echo "INFO => Rsyncing data to remote host: ${DIRNAME}"
+	cp data.cdb /service/tinydns/root/data.cdb
+	svc -t /service/dnscache
+	#scp  -P 52123 -i ${CURDIR}/.ssh/tinydns-ona-key data.cdb rsyncuser@${DIRNAME}:/service/tinydns/root/data.cdb
+	#ssh -i ${CURDIR}/.ssh/tinydns-ona-key  rsyncuser@${DIRNAME} 'svc -t /service/dnscache'
+
+# Convert data file to the .cdb form
+# This should be the path to your systems tinydns-data program
+data.cdb: data
+	@/usr/bin/tinydns-data
+
+# If there is no header file, lets initialize one
+init-header:
+	@echo "############# BEGIN HEADER FILE ####################"  > data.ona.header
+	@echo "# Header information to be added to the data file"    >> data.ona.header
+	@echo "# This is where you manage records that can not be"   >> data.ona.header
+	@echo "# maintained in the ONA database for whatever reason" >> data.ona.header
+	@echo "# This information is specific to THIS server only"   >> data.ona.header
+	@echo "############# PUT YOUR DATA HERE ###################" >> data.ona.header
+	@echo "" >> data.ona.header
+	@echo "############## END HEADER FILE #####################" >> data.ona.header
+" > /opt/ona/etc/tinydns/[serverFQDN]/Makefile
+</pre>
 # cd /opt/ona/etc/tinydns/[serverFQDN];make init-header
 # add entry to /etc/cron.d/ona to rebuild DNS on a regular interval (15 mins is good).  Add one line for each dns server to be built
    # Rebuild DNS configuration file and restart daemon 
@@ -163,7 +199,6 @@ tinydns notes:
 * `svc -u /service/dnscache`  ## start dnscache service
 * `svstat /service/dnscache` ## check the status of the dnscache service
 * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
-
 
 
 
