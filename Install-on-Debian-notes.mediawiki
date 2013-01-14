@@ -68,7 +68,7 @@ PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 <pre>
 /opt/ona/bin/nmap_scan_cron -u -a
 # or this sometimes:
-/opt/ona/www/plugins/ona_nmap_scans/nmap_scan_cron -n 10.100.100.0/24
+/opt/ona/bin/nmap_scan_cron -n 10.100.100.0/24
 </pre>
 caused ping and rsync to get  'out of buffers' error.  
 TBD : get exact error message and how to reproduce.
