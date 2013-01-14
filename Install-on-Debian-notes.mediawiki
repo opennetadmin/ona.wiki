@@ -78,11 +78,14 @@ TBD : get exact error message and how to reproduce.
 *install
  aptitude install isc-dhcp-server
 *configure
+using a link is one way, another option is to have a local include file at /etc/dhcp/ 
+:use a link
 <pre>
 cd /etc/dhcp
 mv dhcpd.conf dhcpd.conf.ori
 ln -s /opt/ona/etc/dhcpd/dhcpd.conf.ona dhcpd.conf
 </pre>
+:or include /etc/dhcp/dhcpd-local-include.conf in ona dhcp header file.
 
 == import existing dhcpd.conf ==
 *we had 200+ dhcp fixed lease entried in dhcpd.conf . i used this to import into ona.
