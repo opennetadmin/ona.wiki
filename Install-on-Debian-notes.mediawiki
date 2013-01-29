@@ -63,15 +63,32 @@ PATH=/opt/ona/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 */15  * * * * root /opt/ona/bin/build_tinydns -t -s dnshost1.example.com > /dev/null  # 2>&1
 </pre>
 
-=TBD=
+=nmap and No buffer space available=
 *running  this:
 <pre>
 /opt/ona/bin/nmap_scan_cron -u -a
 # or this sometimes:
 /opt/ona/bin/nmap_scan_cron -n 10.100.100.0/24
 </pre>
-caused ping and rsync to get  'out of buffers' error.  
-TBD : get exact error message and how to reproduce.
+caused ping and rsync to  return  "No buffer space available".
+
+*solution , per matt@opennetadmin.com :
+The issue is definitely the fact we are trying to scan a /16 subnet..
+
+per the info in this bug I found: https://github.com/DataSoft/Nova/issues/342
+
+I have added the following to /etc/sysctl.conf
+<pre>
+net.ipv4.neigh.default.gc_thresh1 = 1024
+net.ipv4.neigh.default.gc_thresh2 = 4096
+net.ipv4.neigh.default.gc_thresh3 = 65536
+</pre>
+
+This seems to have fixed the buffer issue.  I ran a new nmap scan via /opt/ona/bin/nmap_scan_cron..  because of the size of the network it takes about 30-40 minutes to complete the scan.  you can now go to your main  subnet and then click on the nmap scan under the report section.  Keep in mind due to the size it takes 20-30 seconds for this page to render completely.  but its a good report to see new devices and add hosts/interfaces that are not yet in ONA (there are only just a few).
+
+When we break things up into vlans and /24 subnets this will be much quicker.
+
+
 
 = dhcp =
 *ona easily handles generating a dhcpd.conf . of course the data needs to be loaded in to ona first.
@@ -207,5 +224,4 @@ tinydns notes:
 * `svc -u /service/dnscache`  ## start dnscache service
 * `svstat /service/dnscache` ## check the status of the dnscache service
 * `tail -f /service/tinydns/log/main/current` | tai64nlocal ## tail tinydns log file and get readable timestamps
-
 
