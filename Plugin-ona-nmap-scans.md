@@ -139,3 +139,18 @@ Or in CSV format:
 
 
 If you have an xml file produced by nmap that you would like to run a report on that was generated outside of the `nmap_scan_cron` tool, you can provide it as a source to the report.  Instead of using the "subnet" option from the CLI use the "file" option.  The subnet option will try to find an existing subnet in the database and reference its xml file on the ONA server.  If you provide the file option, it will take a local file and send it to the server for processing.  This file will not be saved on the server.
+
+Issues
+======
+
+This plugin works best with subnets that have smaller netmasks such as /24 or /22 etc.  I have seen some environments that use a /16 subnet mask and therefore have A LOT of address space to scan.  There are several challenges here.  First off nmap will likely run into an issue with buffers on the system.  This can be fixed by editing /etc/sysctl.conf and adding the following lines:
+
+    net.ipv4.neigh.default.gc_thresh1 = 1024
+    net.ipv4.neigh.default.gc_thresh2 = 4096
+    net.ipv4.neigh.default.gc_thresh3 = 65536
+
+Then run `sysctl -p` to refresh the settings on the system.
+
+Now you should expect the `nmap_scan_cron` script to take 30-40 minutes to complete a scan of this size.  Once it is complete and you navigate to the report, it can take several minutes to render on the screen.  If there are a lot of IP addresses that are up and active in that list you can also easily exhaust the PHP memory limits.  If the page renders completely with no errors then count yourself lucky that its able to handle all the data.
+
+Keep these things in mind when enabling the `nmap_scan_cron` script.  I highly recommend using smaller subnet masks like /24.  This is a better practice and an overall better network design as well as making this process more efficient.
