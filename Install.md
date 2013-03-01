@@ -59,11 +59,12 @@ Upgrades should automatically be detected and performed.  As usual MAKE A BACKUP
 
 Quick steps for upgrade:
 
-  * `tar -C /opt -zxvf ona-vX.X.X.tar.gz`  Or change -C /opt to wherever your installed it to on your system
+  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/current.tar.gz
+  * `tar --strip-components=1 -C /opt/ona -zxvf current.tar.gz`  Or change -C /opt/ona to wherever your installed it to on your system
   * `chown www-data /opt/ona/www/local/config` (or whatever your web server user is)
-  * Point your broswer to http://localhost/ona
-    * If needed you can manually run the upgrade installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
-  * After the license info you will be informed that an upgrade will occur.  Select ok to the upgrade (after your backups n stuff)
+  * Point your browser to http://localhost/ona/?runinstaller=y
+    * If you do not run the upgrade installer you may run into issues.  You must execute the link above after installing the tar archive.
+  * After the license info you will be informed that an upgrade will occur.  Select OK to the upgrade (after your backups n stuff)
   * If there is any new database updates they should be applied and you should see a note about the upgrade_index being updated as well as version numbers.
   * Once in, should see the latest version number displayed on the dashboard.
 
