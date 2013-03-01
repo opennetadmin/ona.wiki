@@ -7,3 +7,4 @@
   * [Getting Started](wiki/getting-started)
   * [Common Tasks](wiki/common_tasks)
   * [Basic Concepts](wiki/basic_concepts)
+  * [Changelog](Changelog)
