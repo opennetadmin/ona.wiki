@@ -12,9 +12,9 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
 
 Steps
 -----
-  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/current.tar.gz
+  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/ona-current.tar.gz
   * Create the directory where ONA will live.  I would suggest using `mkdir /opt/ona` but any other location would work as well.
-  * Issue the command `tar --strip-components=1 -C /opt/ona -zxvf current.tar.gz` to extract the archive into the /opt/ona directory.  You can leave off, or change, the "-C /opt" part if you wish to extract it elsewhere.
+  * Issue the command `tar --strip-components=1 -C /opt/ona -zxvf ona-current.tar.gz` to extract the archive into the /opt/ona directory.  You can leave off, or change, the "-C /opt" part if you wish to extract it elsewhere.
   * Add a symlink in your web server root that points `ona -> /opt/ona/www`.  An example would be: `ln -s /opt/ona/www /var/www/ona` assuming your apache root is `/var/www`.  An alternative to a symlink could be to add something like the following to your apache configuration:
 
 >     Alias /ona "/opt/ona/www/"
@@ -59,8 +59,8 @@ Upgrades should automatically be detected and performed.  As usual MAKE A BACKUP
 
 Quick steps for upgrade:
 
-  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/current.tar.gz
-  * `tar --strip-components=1 -C /opt/ona -zxvf current.tar.gz`  Or change -C /opt/ona to wherever your installed it to on your system
+  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/ona-current.tar.gz
+  * `tar --strip-components=1 -C /opt/ona -zxvf ona-current.tar.gz`  Or change -C /opt/ona to wherever your installed it to on your system
   * `chown www-data /opt/ona/www/local/config` (or whatever your web server user is)
   * Point your browser to http://localhost/ona/?runinstaller=y
     * If you do not run the upgrade installer you may run into issues.  You must execute the link above after installing the tar archive.
