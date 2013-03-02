@@ -25,7 +25,6 @@ The following is a list of plugins that I currently have in development.  Most a
 <tr><td><a href="/opennetadmin/build_bind">build_bind</a></td><td> Build BIND DNS server configuration from data in ONA</td></tr>
 <tr><td><a href="/opennetadmin/build_tinydns">build_tinydns</a></td><td> Build Tinydns (djbdns) server configuration from data in ONA</td></tr>
 <tr><td><a href="/opennetadmin/cisco_cfg_audit">plugins/cisco_cfg_audit</a></td><td> Using Cisco configuration archives stored in ONA by the cfg_archive plugin, audit NAT and IP interface data against data stored in ONA </td></tr>
-<tr><td>[[plugins/dns_ip_toggle]]</td><td> If you constantly change DNS A records between two different IP addresses (say you are upgrading a service) this gives you a quick toggle button between two IP addresses for the specified A record</td></tr>
 <tr><td>[[plugins/ona_recent_additions]]</td><td> Shows a quick box on the dashboard with the last 5 subnets, hosts, DNS names that were added.</td></tr>
 <tr><td>[[plugins/rpt_check_last_response]]</td><td> Provides a quick query report to show hosts that have not responded since the specified date.  Requires last_response data from sources such as the <a href="/opennetadmin/ona/wiki/Plugin-ona-nmap-scans">ona_nmap_scans</a> plugin</td></tr>
 <tr><td><a href="/opennetadmin/cfg_archive">plugins/cfg_archive</a></td><td> A process similar to Rancid that connects to network devices and gets their configuration to archive in ONA.  Currently supports Cisco and Juniper devices. </td></tr>
