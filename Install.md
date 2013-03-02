@@ -74,4 +74,4 @@ Configuration
   * There are a hand full of configuration options.  A user with the 'advanced' level of security can adjust these values via the 'Manage system config' option in the Admin menu.
   * You can create more users via this menu.
   * Depending on the plugins you have installed, you may find other options available in this menu for those options.
-  * Proceed to the [Getting Started](getting_started) page.
+  * Proceed to the [Getting Started](getting-started) page.
