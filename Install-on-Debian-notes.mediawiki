@@ -2,9 +2,12 @@
 these are notes from first install on 2012-12 using Wheezy.
 = install debs=
 <pre>
-aptitude install  apache2 dnsutils mysql-server mysql-client nmap php5 php5-mysql libapache2-mod-php5 unzip
+aptitude install  apache2 dnsutils mysql-server mysql-client \
+     nmap php5 php5-gmp php5-mysql libapache2-mod-php5 unzip
 </pre>
 I'm not certain that all the above are needed. got suggested debs from 'lamp debian' search.
+
+php5-gmp is needed for ipv6 support in version 13.03.01 .  else the following error when a subnet is clicked:  "Error: the server returned the following HTTP status: 500 Received" .  this was reported and fixed within hours .
 =install ona=
 just followed  main ona install page at https://github.com/opennetadmin/ona/wiki/Install .
 =configure  =
