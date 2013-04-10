@@ -27,6 +27,7 @@ Steps
 
   * `touch /var/log/ona.log`  This is the default location for the ONA system log.
   * `chown www-data /opt/ona/www/local/config /var/log/ona.log` (or whatever your web server user is)
+    * Note that on some systems like Centos, that use SElinux, you may need to adjust the security context for /opt/ona/www/local as [explained here](http://stackoverflow.com/questions/8138288/php-fopen-failed-to-open-stream-permission-denied).  `chcon -R -t httpd_sys_script_rw_t /opt/ona/www/local` should do it.
   * Point your broswer to http://localhost/ona (replace localhost with your server name if needed) and follow the install steps
     * If needed you can manually run the installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
     * You could also create the following file to invoke the installer: `touch /opt/ona/www/local/config/run_installer`
