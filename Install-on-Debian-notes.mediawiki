@@ -1,5 +1,8 @@
 * ona using debian wheezy
-these are notes from first install on 2012-12 using Wheezy.
+*2013-04-23 the notes below are from the start of our network upgrade project.    I'll post updated notes sometime.  ping me if they are note here , which means this line is here.
+GNU + ONA  made it possible for our medium size company to transition from a 192.168.1.1/24 network to a 10.1.0.0/16 network using multiple /24 vlans .  ONA made managing devices, dhcp , dns and subnets possible for a non network professional.   for businesses I'd say get all your IP devices to ona. then hire a network professional who will work with ona.  that makes it so office managers, shipping and receiving managers can add devices like  we do with Polycom IP phones, Zoneminder IP cameras etc.  Sav support dollars for excellent network support help you can afford.  Now  trying to beat a dead rock : If you do not call outside help to manage small printer problems then you and those people need to do IP device work internally.  Especially you  need to know for security reasons.
+
+*2012-12 these are notes from first install on 2012-12 using Wheezy.
 = install debs=
 <pre>
 aptitude install  apache2 dnsutils mysql-server mysql-client \
