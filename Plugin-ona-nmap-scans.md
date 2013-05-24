@@ -53,7 +53,13 @@ This tool is expected to be ran from the same server that you have installed ONA
 
 You should set this script to run via cron as often as possible.  It only takes a few seconds to scan an entire class C subnet (256 IP addresses).  I typically scan once a day around 11AM.  This way I catch laptops and other PCs that may be off at night. 
 
-If your system supports `/etc/cron.d`, I would suggest placing a cron entry into `/etc/cron.d/ona` so that you can keep your ONA related cron jobs in one place.
+If your system supports `/etc/cron.d`, I would suggest placing a cron entry into `/etc/cron.d/ona` so that you can keep your ONA related cron jobs in one place.  I usually use the following in my cron:
+
+```
+# Perform a daily nmap ping scan and update last_response
+# Found it is best to ping during the day to pick up laptops that might be gone at night
+0 11 * * * root nmap_scan_cron -a -u > /dev/null 2>&1
+```
 
 Report
 ======
