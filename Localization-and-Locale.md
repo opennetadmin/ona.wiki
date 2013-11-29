@@ -47,6 +47,7 @@ fr_FR.utf8
 fr_LU.utf8
 POSIX
 ```
+
   * Add a new supported language, in this example, Japanese:
 
 ```
@@ -55,23 +56,25 @@ Generating locales...
   ja_JP.UTF-8... done
 Generation complete.
 ```
+
   * reconfigure the system locale:
 
 ```
-vagrant@precise64:~$ sudo dpkg-reconfigure locales
-Generating locales...
-  de_AT.UTF-8... done
-  de_BE.UTF-8... done
-  de_CH.UTF-8... done
-  de_DE.ISO-8859-1... done
-...
-...
-  fr_FR.ISO-8859-1... done
-  fr_FR.UTF-8... done
-  fr_LU.UTF-8... done
-  ja_JP.UTF-8... up-to-date
-Generation complete.
-``` 
+  vagrant@precise64:~$ sudo dpkg-reconfigure locales
+  Generating locales...
+    de_AT.UTF-8... done
+    de_BE.UTF-8... done
+    de_CH.UTF-8... done
+    de_DE.ISO-8859-1... done
+  ...
+  ...
+    fr_FR.ISO-8859-1... done
+    fr_FR.UTF-8... done
+    fr_LU.UTF-8... done
+    ja_JP.UTF-8... up-to-date
+  Generation complete.
+```
+
   * Now you should see a Japanese entry in the output of `locale -a`
   * restart apache using `service apache2 restart` or similar command
 
@@ -85,3 +88,20 @@ This should make your language available to ONA.
 
 The process and practices of adding new languages is still being developed.  Once the pages have been updated to use the `gettext()` functions it should be as simple as using xgettext to extract out a new `messages.po` file that can then be translated.  More to come on this.....
 
+Here is an example of working with the messages.po file
+
+  * Change to the language directory you are working on `cd /data/code/ona/www/Locale/fr_FR/LC_MESSAGES`
+  * ensure we have an updated base messages copy from source.  This uses en_US as the default dir to place this file into: 
+
+```
+xgettext -o /data/code/ona/www/Locale/en_US/LC_MESSAGES/base-messages.po /data/code/ona/www/include/html_desktop.inc.php; sed --in-place /data/code/ona/www/Locale/en_US/LC_MESSAGES/base-messages.po --expression=s/CHARSET/UTF-8/
+```
+
+  * Merge our local copy with the base as we continue to add new references. This should keep current updates in line with new references added to the code. It then creates the compiled .mo file. 
+
+```
+msgmerge -o messages.po messages.po /data/code/ona/www/Locale/en_US/LC_MESSAGES/base-messages.po ; msgfmt messages.po -o messages.mo
+```
+  * Make changes to the `messages.po` file
+  * run `msgfmt messages.po -o messages.mo` to make those changes active.
+  * dont forget to restart apache after you've updated the .mo file
