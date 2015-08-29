@@ -1,20 +1,16 @@
-on pfsense we use dnsmasq for dns on our lan.
-
-
-this has been working for a few years .
-
+on pfsense we use dnsmasq for dns on our lan.  this has been working for a few years .
 more detail and better formatting to follow.
 
-
+===  pfsense configuration ===
 on pfsense: click Services: DNS forwarder
 
 Advanced: enter:
 addn-hosts=/etc/hosts.extra
 
+===at the system running ona===
+We use this script.   '''you'll need to change the IP address on the scp and ssh lines.'''
 
-at the system running ona:
-
-`
+<pre>
 #!/bin/bash
 # rebuild-dhcp-dns
 
@@ -51,5 +47,4 @@ if  ! cmp -s /root/hosts-ona.new  /root/hosts-ona  ; then
 
 
 fi
-
-`
+</pre>
