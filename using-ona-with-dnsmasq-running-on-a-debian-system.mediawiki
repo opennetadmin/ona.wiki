@@ -99,36 +99,19 @@ HOST=`hostname`
 if [ -e /etc/hosts-$HOST ]; then
         cat /etc/hosts-$HOST > /etc/hosts
 else
-        echo "127.0.1.1  $HOST.fantinibakery.com  $HOST  # this line made by $0" > /etc/hosts
+        echo "
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+"  > /etc/hosts
 fi
 
-if [ ! -e /fbc/dns/hosts.extra ]; then
-        echo /fbc/dns/hosts.extra does not exist. so will not procede.
-        exit 1
-fi
-
-tty  > /dev/null && echo ' will run hosts-create '
-savelog  -l -c 3 /etc/hosts >/dev/null 2>/dev/null
-HOST=`hostname`
-
-#
-#  initialize /etc/hosts
-#
-if [ -e /etc/hosts-$HOST ]; then
-        cat /etc/hosts-$HOST > /etc/hosts
-else
-        echo "127.0.1.1  $HOST.fantinibakery.com  $HOST  # this line made by $0" > /etc/hosts
-fi
-
-#
+echo "#
 #                 remainder is from /fbc/dns/hosts.extra 
 #               which was created by ona.
 #
 " >> /etc/hosts
 
-# 2015-05-20 so sed delete at ona
 cat  /fbc/dns/hosts.extra  >> /etc/hosts
-
 
 [ -f /etc/init.d/dnsmasq ]   && /usr/bin/killall -s 1 dnsmasq  >/dev/null  
 
