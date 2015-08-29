@@ -1,7 +1,8 @@
-== on debian server ==
+==part 1 on debian server ==
 there is more to do on the server later in the page.
 <pre>
 mkdir -p  /fbc/dns
+mkdir -p /fbc/bin
 
 # save original hosts file. as we recreate /etc/hosts later .  see below.
 cp /etc/hosts /etc/hosts-`hostname`
@@ -9,7 +10,7 @@ cp /etc/hosts /etc/hosts-`hostname`
 
 ''fbc is a vulcan abbreviation for federated business computing'' ;-) 
 
-==at the system running ona==
+==part 2 at the system running ona==
 '''you'll need to change the IP address on the scp and ssh lines.'''
 
 we run from /etc/cron.d/ona-local  every 2 minutes
@@ -52,3 +53,30 @@ if  ! cmp -s /root/hosts-ona.new  /root/hosts-ona  ; then
 # the following script is below.
         ssh 10.1.10.8 /fbc/bin/hosts-create
 </pre>
+
+==part 3 on the debian server ==
+I have never been able to get debian dnsnmasq to have the ''addn-hosts'' work.  if you figure that out let me know.  to get around the issue i recreate /etc/hosts when ona updates /fbc/dns/hosts.extra 
+
+
+We use the program '''monit''' to monitor /fbc/dbs/hosts.extra . when the file changes a script runs.
+
+===monit===
+<pre>
+apt-get install monit
+</pre>
+*monit config :
+in /etc/monit/monitrc make sure the following line is near the end and uncommented:
+<pre>
+include /etc/monit/conf.d/*
+</pre>
+*make the config file.  put this to  /etc/monit/conf.d/dnsmasq-ona-fbc :
+<pre>
+check file hosts.extra
+            with path /fbc/dns/hosts.extra
+            if changed timestamp
+               then exec "/fbc/bin/hosts-create"
+</pre>
+
+
+* put this to /fbc/bin/hosts-create 
+
