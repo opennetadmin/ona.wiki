@@ -12,8 +12,6 @@ We use this script.   '''you'll need to change the IP address on the scp and ssh
 
 <pre>
 #!/bin/bash
-# rebuild-dhcp-dns
-
 #
 # if runnning from cli, this forces update to pfsense
 # also needed if we change subnet info as hosts will be same.
