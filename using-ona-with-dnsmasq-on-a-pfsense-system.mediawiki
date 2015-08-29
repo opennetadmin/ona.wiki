@@ -38,9 +38,9 @@ if  ! cmp -s /root/hosts-ona.new  /root/hosts-ona  ; then
         # save file for next compare
         /bin/cp -f  /root/hosts-ona.new /root/hosts-ona
         #
-        # make host file to be used by dnsmasq
+        # make host file to be used by dnsmasq        
         #
-        # the sed eliminates header line
+        # use sed eliminate header line
         #
         cat /root/hosts-ona | sed /"ip      fqdn"/d  > /root/hosts.extra
 
