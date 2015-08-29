@@ -61,6 +61,7 @@ I have never been able to get debian dnsnmasq to have the ''addn-hosts'' work.  
 We use the program '''monit''' to monitor /fbc/dbs/hosts.extra . when the file changes a script runs.
 
 ===monit===
+*install
 <pre>
 apt-get install monit
 </pre>
@@ -79,4 +80,56 @@ check file hosts.extra
 
 
 * put this to /fbc/bin/hosts-create 
+<pre>
+#!/bin/bash
+# /fbc/bin/hosts-create
 
+if [ ! -e /fbc/dns/hosts.extra ]; then
+        echo /fbc/dns/hosts.extra does not exist. so will not procede.
+        exit 1
+fi
+
+tty  > /dev/null && echo ' will run hosts-create '
+savelog  -l -c 3 /etc/hosts >/dev/null 2>/dev/null
+HOST=`hostname`
+
+#
+#  initialize /etc/hosts
+#
+if [ -e /etc/hosts-$HOST ]; then
+        cat /etc/hosts-$HOST > /etc/hosts
+else
+        echo "127.0.1.1  $HOST.fantinibakery.com  $HOST  # this line made by $0" > /etc/hosts
+fi
+
+if [ ! -e /fbc/dns/hosts.extra ]; then
+        echo /fbc/dns/hosts.extra does not exist. so will not procede.
+        exit 1
+fi
+
+tty  > /dev/null && echo ' will run hosts-create '
+savelog  -l -c 3 /etc/hosts >/dev/null 2>/dev/null
+HOST=`hostname`
+
+#
+#  initialize /etc/hosts
+#
+if [ -e /etc/hosts-$HOST ]; then
+        cat /etc/hosts-$HOST > /etc/hosts
+else
+        echo "127.0.1.1  $HOST.fantinibakery.com  $HOST  # this line made by $0" > /etc/hosts
+fi
+
+#
+#                 remainder is from /fbc/dns/hosts.extra 
+#               which was created by ona.
+#
+" >> /etc/hosts
+
+# 2015-05-20 so sed delete at ona
+cat  /fbc/dns/hosts.extra  >> /etc/hosts
+
+
+[ -f /etc/init.d/dnsmasq ]   && /usr/bin/killall -s 1 dnsmasq  >/dev/null  
+
+</pre>
