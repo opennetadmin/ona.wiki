@@ -116,3 +116,7 @@ cat  /fbc/dns/hosts.extra  >> /etc/hosts
 [ -f /etc/init.d/dnsmasq ]   && /usr/bin/killall -s 1 dnsmasq  >/dev/null  
 
 </pre>
+
+<pre>
+chmod +x /fbc/bin/hosts-create
+</pre>
