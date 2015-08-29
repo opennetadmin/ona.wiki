@@ -8,7 +8,7 @@ mkdir -p /fbc/bin
 cp /etc/hosts /etc/hosts-`hostname`
 </pre>
 
-''fbc is a vulcan abbreviation for federation business computing'' ;-) 
+''fbc = federation business computing'' 
 
 ==part 2 at the system running ona==
 '''you'll need to change the IP address on the scp and ssh lines.'''
