@@ -30,7 +30,8 @@ tty > /dev/null && > /root/hosts-ona
 # so make sure we exit if this line fails!
 #
 set -e
-/opt/ona/bin/dcm.pl -r ona_sql sql=simplehosts.sql|sed -e "s/\:/      /" -e "s/://g" > /root/hosts-ona.new
+/opt/ona/bin/dcm.pl -r ona_sql sql=simplehosts.sql |  \ 
+sed -e "s/\:/      /" -e "s/://g" > /root/hosts-ona.new
 
 
 #
