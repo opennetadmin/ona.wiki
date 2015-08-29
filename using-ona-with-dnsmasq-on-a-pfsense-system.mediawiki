@@ -8,7 +8,10 @@ Advanced: enter:
 addn-hosts=/etc/hosts.extra
 
 ===at the system running ona===
-We use this script.   '''you'll need to change the IP address on the scp and ssh lines.'''
+'''you'll need to change the IP address on the scp and ssh lines.'''
+
+we run from /etc/cron.d/ona-local  every 2 minutes
+
 
 <pre>
 #!/bin/bash
