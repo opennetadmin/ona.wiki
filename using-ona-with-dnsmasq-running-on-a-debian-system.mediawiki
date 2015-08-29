@@ -2,6 +2,9 @@
 there is more to do on the server later in the page.
 <pre>
 mkdir -p  /fbc/dns
+
+# save original hosts file. as we recreate /etc/hosts later .  see below.
+cp /etc/hosts /etc/hosts-`hostname`
 </pre>
 
 ''fbc is a vulcan abbreviation for federated business computing'' ;-) 
