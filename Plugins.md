@@ -7,7 +7,11 @@ The release v10.05.24 is the first release of ONA the provides the plugin framew
 
 ## Install
 
-To install a plugin, simply untar/unzip it into the `/opt/ona/www/local/plugins` directory.  Once you have placed the plugin into this directory, it should be visible in the "Plugins -> Manage Plugins" menu option. Simply find it in the list and click the Install icon and follow any instructions. 
+To install a plugin, simply clone/untar/unzip it into the `/opt/ona/www/local/plugins` directory.  It is recommended you clone the project as you can more easily upgrade this way. 
+
+    cd /opt/ona/www/local/plugins;git clone https://github.com/opennetadmin/<plugin_name>.git
+
+Once you have placed the plugin into this directory, it should be visible in the "Plugins -> Manage Plugins" menu option. Simply find it in the list and click the Install icon and follow any instructions. 
 
   * ![err](http://demo.opennetadmin.com/images/silk/plugin_error.png) - Install dialog, click this to complete plugin installation
   * ![help](http://demo.opennetadmin.com/images/silk/help.png) - Help icon, takes you to the plugins online documentation (if one exists)
