@@ -143,6 +143,7 @@ Or in CSV format:
     Hosts in DHCP pool range: 2
     END OF REPORT
 
+Note that if you see an asterisk (*) next to an name it indicates multiple A records.  These show up in bold on the GUI output.
 
 If you have an xml file produced by nmap that you would like to run a report on that was generated outside of the `nmap_scan_cron` tool, you can provide it as a source to the report.  Instead of using the "subnet" option from the CLI use the "file" option.  The subnet option will try to find an existing subnet in the database and reference its xml file on the ONA server.  If you provide the file option, it will take a local file and send it to the server for processing.  This file will not be saved on the server.
 
