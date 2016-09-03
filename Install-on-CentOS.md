@@ -5,8 +5,8 @@ sudo yum install mysql-server php git php-mysql
 cd /opt
 git clone https://github.com/opennetadmin/dcm.git
 git clone https://github.com/opennetadmin/ona.git
-mv /opt/dcm/dcm.pl /opt/ona/bin
-mv /opt/dcm/dcm.conf /opt/ona/etc
+mv /opt/dcm/bin/dcm.pl /opt/ona/bin
+mv /opt/dcm/etc/dcm.conf /opt/ona/etc
 
 touch /var/log/ona.log
 chown apache /opt/ona/www/local/config /var/log/ona.log
