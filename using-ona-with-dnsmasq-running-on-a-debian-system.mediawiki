@@ -1,32 +1,20 @@
-==part 1 on debian server ==
-there is more to do on the server later in the page.
+==part 1 on dnsmasq server ==
+
 <pre>
 mkdir -p  /fbc/dns
 mkdir -p /fbc/bin
+</pre>
 
-# save original hosts file. as we recreate /etc/hosts later .  see below.
-cp /etc/hosts /etc/hosts-`hostname`
+*add to dnsmasq.conf
+<pre>
+addn-hosts=hosts.extra  #  use full pathname
 </pre>
 
 ''fbc = federation business computing'' 
 
 ==part 2 at the system running ona==
-'''you'll need to change the IP address on the scp and ssh lines.'''
-
-we run from /etc/cron.d/ona-local  every 2 minutes
-
+*create /opt/ona/sql/simplehosts.sql  
 <pre>
-#!/bin/bash
-#
-# if runnning from cli, this forces update to pfsense
-# also needed if we change subnet info as hosts will be same.
-#
-tty > /dev/null && > /root/hosts-ona
-</pre>
-
-* simplehosts.sql  
-<pre>
-cat /opt/ona/sql/simplehosts.sql
 select INET_NTOA(i.ip_addr) ip,
        concat(dns.name,".",z.name) fqdn," # ",i.mac_addr mac,
        concat(" ",m.name," ",models.name," (",roles.name,")") device_type 
@@ -59,7 +47,6 @@ order by i.ip_addr
 sed -e "s/\:/      /" -e "s/://g" > /root/hosts-ona.new
 </pre>
 
-*add to dnsmasq.conf
-<pre>
-addn-hosts=hosts.extra  #  use full pathname
-</pre>
+Then i use a script to see if the file changed, if so scp to dnsmasq server, and restart/reload service.
+
+
