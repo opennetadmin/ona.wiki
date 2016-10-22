@@ -23,6 +23,35 @@ we run from /etc/cron.d/ona-local  every 2 minutes
 #
 tty > /dev/null && > /root/hosts-ona
 
+# simplehosts.sql  
+<pre>
+cat /opt/ona/sql/simplehosts.sql
+select INET_NTOA(i.ip_addr) ip,
+       concat(dns.name,".",z.name) fqdn," # ",i.mac_addr mac,
+       concat(" ",m.name," ",models.name," (",roles.name,")") device_type 
+from   interfaces i,
+       dns,
+       domains z,
+       subnets s,
+       manufacturers m,
+       models,
+       roles,
+       device_types,
+       hosts,
+       devices
+where  i.host_id = hosts.id
+and    dns.domain_id = z.id
+and    dns.interface_id = i.id
+and    dns.type like 'A'
+and    s.id = i.subnet_id
+and    devices.id = hosts.device_id
+and    models.manufacturer_id = m.id
+and    device_types.model_id = models.id
+and    device_types.role_id = roles.id
+and    devices.device_type_id = device_types.id
+order by i.ip_addr
+</pre>
+
 #
 # 1- make a new hosts file.
 #
