@@ -22,8 +22,9 @@ we run from /etc/cron.d/ona-local  every 2 minutes
 # also needed if we change subnet info as hosts will be same.
 #
 tty > /dev/null && > /root/hosts-ona
+</pre>
 
-# simplehosts.sql  
+* simplehosts.sql  
 <pre>
 cat /opt/ona/sql/simplehosts.sql
 select INET_NTOA(i.ip_addr) ip,
