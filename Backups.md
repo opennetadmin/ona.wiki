@@ -1,5 +1,3 @@
-http://opennetadmin.com/forum_archive/4/t-69.html
-
 
 # Database Backups
 
