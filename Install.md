@@ -7,12 +7,11 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
   * You will need a database to store the data.  MySQL was the database used to develop and test with.  We use the ADODB PHP database abstraction layer so using Postgres or Oracle should not be an issue although we have not tested with those backends.
   * You will need a PHP interpreter.  ONA was written in the PHP language.  Currently PHP version 5 or newer is required. 
   * In addition to PHP, you will need at least one PHP database module that may or may not be part of your distributions main install.  You can check that they exist by issuing the command `php -m |grep mysql` You will see a list of the installed modules and something like "mysql" should be in the list.
-  * You should also install the `php-gmp` and `php-mbstring` module as well.  Though the system should fall back to a simple mode without it.
+  * You also need to install the `php-gmp` and `php-mbstring` modules as well.  
   * While we are using the database abstraction system ADODB, the database creation scripts are all based off of MySQL .  So for the time being, MySQL is the only truly supported database.
-  * Although it is not a requirement, you can use an accelerator such as http://eaccelerator.net
 
-Steps
------
+Requisite Steps
+---------------
   * cd /opt (or other directory you wish, all documentation assumes /opt)
   * git clone https://github.com/opennetadmin/ona.git
     * you can still use a tar if desired from http://github.com/opennetadmin/ona/archive/master.tar.gz
@@ -22,14 +21,15 @@ Steps
 >     <Directory "/opt/ona/www/">
 >         Options Indexes MultiViews FollowSymLinks
 >         AllowOverride All
->         Order allow,deny
->         allow from all
+>         Require all granted
 >     </Directory>
 
   * `touch /var/log/ona.log`  This is the default location for the ONA system log.
   * `chown www-data /opt/ona/www/local/config /var/log/ona.log` (or whatever your web server user is)
     * Opensuse uses `wwwrun`
     * Note that on some systems like Centos, that use SElinux, you may need to adjust the security context for /opt/ona/www/local as [explained here](http://stackoverflow.com/questions/8138288/php-fopen-failed-to-open-stream-permission-denied).  `chcon -R -t httpd_sys_script_rw_t /opt/ona/www/local` should do it.
+
+### Web install Method
   * Point your broswer to http://localhost/ona (replace localhost with your server name if needed) and follow the install steps
     * If needed you can manually run the installer by adding the following to the url. `http://localhost/ona/?runinstaller=y`
     * You could also create the following file to invoke the installer: `touch /opt/ona/www/local/config/run_installer`
@@ -55,6 +55,9 @@ Steps
 
   * Click the `CLICK HERE TO START` link to begin.
 
+### CLI install method
+  * run `php /opt/ona/install/installcli.php`
+  * Answer the questions.
 
 Upgrades
 --------
