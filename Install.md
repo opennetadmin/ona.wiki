@@ -65,8 +65,14 @@ Upgrades should automatically be detected and performed.  As usual MAKE A BACKUP
 
 Quick steps for upgrade:
 
-  * Download the latest tar archive from http://github.com/opennetadmin/ona/archive/ona-current.tar.gz
-  * `tar --strip-components=1 -C /opt/ona -zxvf ona-current.tar.gz`  Or change -C /opt/ona to wherever your installed it to on your system
+  * edit /opt/ona/www/local/config/database_settings.inc.php
+    * edit the ```db_type``` setting and change it to 'mysqli' if it is not already.
+  * Git pull (OR)
+    * cd to /opt/ona or wherever you've installed it
+    * git pull
+  * Download new tar file  
+    * Download the latest tar archive from https://github.com/opennetadmin/ona/archive/master.tar.gz
+    * `tar --strip-components=1 -C /opt/ona -zxvf ona-master.tar.gz`  Or change -C /opt/ona to wherever your installed it to on your system
   * `chown www-data /opt/ona/www/local/config` (or whatever your web server user is)
   * Point your browser to http://localhost/ona/?runinstaller=y
     * If you do not run the upgrade installer you may run into issues.  You must execute the link above after installing the tar archive.
