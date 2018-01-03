@@ -14,7 +14,7 @@ Requisite Steps
 ---------------
   * cd /opt (or other directory you wish, all documentation assumes /opt)
   * git clone https://github.com/opennetadmin/ona.git
-    * you can still use a tar if desired from http://github.com/opennetadmin/ona/archive/master.tar.gz
+    * you can still use a tar if desired from https://github.com/opennetadmin/ona/releases/latest
   * Add a symlink in your web server root that points `ona -> /opt/ona/www`.  An example would be: `ln -s /opt/ona/www /var/www/ona` assuming your apache root is `/var/www`.  An alternative to a symlink could be to add something like the following to your apache configuration:
 
 >     Alias /ona "/opt/ona/www/"
