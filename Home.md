@@ -1,7 +1,8 @@
-===
+
 ### Welcome to the OpenNetAdmin documentation wiki!
 
   * [Install](wiki/Install)
+  * [Upgrades](wiki/Upgrades)
   * [Uninstall](wiki/uninstall)
   * [Plugins](wiki/plugins)
   * [Getting Started](wiki/getting-started)
