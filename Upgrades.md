@@ -1,6 +1,3 @@
-UPGRADES
---------
-
 Upgrades should automatically be detected and performed.  As usual MAKE A BACKUP FIRST!  Its likely that I screwed something up and your data will be ground into a fine dust.  Currently the autoupgrade of database elements only works when using a MySQL database.
 
 Quick steps for upgrade:
