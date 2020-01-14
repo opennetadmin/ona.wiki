@@ -7,7 +7,7 @@ ONA has a simple set of requirements to run.  I will describe them each briefly 
   * You will need a database to store the data.  MySQL was the database used to develop and test with.  We use the ADODB PHP database abstraction layer so using Postgres or Oracle should not be an issue although we have not tested with those backends.
   * You will need a PHP interpreter.  ONA was written in the PHP language.  Currently PHP version 5 or newer is required. 
   * In addition to PHP, you will need at least one PHP database module that may or may not be part of your distributions main install.  You can check that they exist by issuing the command `php -m |grep mysql` You will see a list of the installed modules and something like "mysql" should be in the list.
-  * You also need to install the `php-gmp` and `php-mbstring` modules as well.  
+  * You also need to install the `php-gmp` and `php-mbstring`, and php-xml modules as well.  
   * While we are using the database abstraction system ADODB, the database creation scripts are all based off of MySQL .  So for the time being, MySQL is the only truly supported database.
 
 Requisite Steps
