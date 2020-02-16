@@ -21,7 +21,7 @@ There are a few basic things you can do.
 In all these cases you should redirect the output to a file on your hard drive. Bottom line is that the ONA upgrade process does not handle any backups for you. It purely gets you from version A to version B as best it can. 
 
 You can restore the data as follows:
-> mysql -u root -p ona < backup-file.sql 
+> mysql -u root -p ona_default < backup-file.sql 
 
 
 If you did a data only backup and there is data (probably corrupt???) in the database already, it must be removed first as the data only backup does not handle any drop data in it. So you would likely get duplicate data errors if you try and load it over top of existing data. 
