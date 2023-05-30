@@ -3,7 +3,7 @@ Well. ONA doesn't actually have a rest endpoint. This system is old enough that 
 
 So, while ONA does not actually have a rest endpoint, you can interact with ONA in a way that should be mostly functional.  To that end, there was always the [dcm.pl CLI interface](https://github.com/opennetadmin/dcm). It was intended to interact with ONA from the CLI or other scripts.
 
-With that said, here are a few examples of how you can use the dcm endpoint to just interact with ONA using `curl`
+With that said, here are a few examples of how you can use the dcm endpoint to just interact with ONA using `curl`. NOTE: This requires you to be on v19.0.0 or above.
 
 # Curl examples
 
